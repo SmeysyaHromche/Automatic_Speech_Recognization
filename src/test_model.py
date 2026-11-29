@@ -8,7 +8,7 @@ import torch
 
 vocab = data.Vocabulary()
 
-config = utils.get_train_config()
+config = utils.get_test_config()
 
 print(f"Experiment {config.logging_config.wandb_experiment_name} setup:")
 print(utils.extract_experiment_metadata(config))

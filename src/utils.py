@@ -1,5 +1,5 @@
 from pathlib import Path
-from src.config import TrainConfig
+from src.config import TestConfig, TrainConfig
 import argparse
 import torch
 import yaml
@@ -8,6 +8,12 @@ def get_train_config() -> TrainConfig:
     path_to_config = get_config_path()
     file = load_yaml(path_to_config)
     config = TrainConfig.model_validate(file)
+    return config
+
+def get_test_config() -> TestConfig:
+    path_to_config = get_config_path()
+    file = load_yaml(path_to_config)
+    config = TestConfig.model_validate(file)
     return config
 
 def load_yaml(path:Path):
