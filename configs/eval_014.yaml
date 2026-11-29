@@ -1,7 +1,7 @@
 batch_size: 16
 device: "cuda:0"
 
-path_to_weights: ".models/exp1/best_model_baseline_full_augm014.pt"
+path_to_weights: "models/best_model_014.pt"
 encoder:
   normalization: "batch"
   activation_fn: "relu"
