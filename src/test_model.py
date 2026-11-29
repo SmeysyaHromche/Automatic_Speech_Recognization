@@ -52,7 +52,7 @@ test_avg_loss, test_cer, test_wer = evaluate.evaluate(
 if config.logging_config.log_in_cli:
     logging.log_cli_validation(
         epoch=epoch,
-        epochs=config.epochs,
+        epochs=epoch,
         avg_loss=test_avg_loss,
         cer=test_cer,
         wer=test_wer,
