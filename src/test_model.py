@@ -29,7 +29,7 @@ model = models.CNN_RNN_model(
 ).to(device)
 
 weights = torch.load(config.path_to_weights, weights_only=True)
-model.load_state_dict(weights)
+model.load_state_dict(weights["model_state_dict"])
 
 ctc_loss = torch.nn.CTCLoss(blank=vocab.blank_id, zero_infinity=True)
 
