@@ -11,8 +11,10 @@ vocab = data.Vocabulary()
 
 config = utils.get_train_config()
 
-print(f"Experiment {config.logging_config.wandb_experiment_name} setup:")
-print(utils.extract_experiment_metadata(config))
+print("==========================")
+print("Train setup:")
+print(config)
+print("==========================")
 
 run = logging.wandb_init_train(config) if config.logging_config.wandb_enable else None
 

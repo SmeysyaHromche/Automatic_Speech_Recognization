@@ -29,16 +29,6 @@ def get_config_path():
 
     return path_to_config
 
-def extract_experiment_metadata(config:TrainConfig):
-    return  {
-        "device": config.device,
-        "epochs": config.epochs,
-        "lr": config.lr,
-        "batch_size": config.batch_size,
-        "audio_augmentation": config.train_data.augmentation.enable,
-        "log_mel_augmentation": config.train_data.augmentation.mel_enable,
-    }
-
 def get_optimizer(config:TrainConfig, model:torch.nn.Module)->tuple[torch.optim.Optimizer, torch.optim.lr_scheduler.CosineAnnealingLR | None]:
     optimizer = None
     if config.optimizer == "adam":
