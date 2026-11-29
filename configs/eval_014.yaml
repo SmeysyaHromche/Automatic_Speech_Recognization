@@ -23,7 +23,7 @@ search:
 
 test_data:
   dataset_name: "clean"
-  split: "validation"
+  split: "test"
   shuffle_seeds: 42
   augmentation:
     enable: False
