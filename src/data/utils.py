@@ -1,5 +1,5 @@
 from .audio_dataset import AudioDataset
-from src.config import DataConfig, TrainConfig
+from src.config import DataConfig, TestConfig, TrainConfig
 from torch.utils.data import DataLoader
 import torch
 import torch.nn.functional as F
@@ -63,3 +63,9 @@ def get_train_valid_dataloaders(config:TrainConfig) -> tuple[DataLoader, DataLoa
     )
 
     return train_dataloader, valid_dataloader
+
+def get_test_dataloader(config:TestConfig) -> DataLoader:
+    return get_dataloader(
+        config.test_data,
+        config.batch_size
+    )

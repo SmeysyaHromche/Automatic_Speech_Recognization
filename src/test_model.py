@@ -19,7 +19,7 @@ run = logging.wandb_init_train(config) if config.logging_config.wandb_enable els
 
 device = torch.device(config.device if torch.cuda.is_available() else "cpu")
 
-train_dataloader, valid_dataloader = data.get_train_valid_dataloaders(config)
+test_dataloader = data.get_test_dataloader(config)
 
 model = models.CNN_RNN_model(
     encoder_config=config.encoder,
@@ -43,8 +43,8 @@ if path_to_log_file is not None:
 
 print("The testing was started...")
 
-validation_avg_loss, validation_cer, validation_wer = evaluate.evaluate(
-    config=config, epoch=epoch, dataloader=valid_dataloader,
+test_avg_loss, test_cer, test_wer = evaluate.evaluate(
+    config=config, epoch=epoch, dataloader=test_dataloader,
     model=model, device=device, ctc_loss=ctc_loss
 )
 
@@ -52,9 +52,9 @@ if config.logging_config.log_in_cli:
     logging.log_cli_validation(
         epoch=epoch,
         epochs=config.epochs,
-        avg_loss=validation_avg_loss,
-        cer=validation_cer,
-        wer=validation_wer,
+        avg_loss=test_avg_loss,
+        cer=test_cer,
+        wer=test_wer,
         path_to_log_file=path_to_log_file,
     )
 if config.logging_config.wandb_enable and run is not None:
@@ -62,9 +62,9 @@ if config.logging_config.wandb_enable and run is not None:
         run=run,
         epoch=epoch,
         validation_prefix=logging.VALID_METRIC,
-        avg_loss=validation_avg_loss,
-        cer=validation_cer,
-        wer=validation_wer
+        avg_loss=test_avg_loss,
+        cer=test_cer,
+        wer=test_wer
     )
 
 print("The testing was successfully completed =)")
