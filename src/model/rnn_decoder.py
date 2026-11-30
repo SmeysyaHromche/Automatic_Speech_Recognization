@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from src.config import DecoderConfig
 from torch import nn
 

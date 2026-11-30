@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from src.config import EncoderConfig
 from torch import nn
 

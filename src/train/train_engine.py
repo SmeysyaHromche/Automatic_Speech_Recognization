@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from pathlib import Path
 from src.config import TrainConfig
 from torch.utils.data import DataLoader

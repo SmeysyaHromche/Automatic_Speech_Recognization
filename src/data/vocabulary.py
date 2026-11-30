@@ -1,4 +1,4 @@
-
+# author: Myron Kukhta (xkukht01)
 import string
 
 

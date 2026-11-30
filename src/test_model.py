@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from pathlib import Path
 import src.data as data
 import src.evaluate as evaluate

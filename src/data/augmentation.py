@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 import torch
 
 def audio_augmentation(audio: torch.Tensor) -> torch.Tensor:

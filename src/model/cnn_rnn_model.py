@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from .cnn_encoder import CNNEncoder
 from .rnn_decoder import RNNDecoder
 from pyctcdecode import build_ctcdecoder

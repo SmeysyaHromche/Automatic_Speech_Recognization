@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from pathlib import Path
 import torch
 import src.data as data

@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from pydantic import BaseModel
 
 class DecoderConfig(BaseModel):

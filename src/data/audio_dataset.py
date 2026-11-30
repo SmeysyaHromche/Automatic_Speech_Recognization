@@ -1,4 +1,4 @@
-
+# author: Myron Kukhta (xkukht01)
 from .augmentation import audio_augmentation, log_mel_augmentation
 from src.config import DataConfig
 from torch.utils.data import IterableDataset

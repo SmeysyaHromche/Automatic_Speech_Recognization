@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 import jiwer
 
 def compute_cer_wer(all_targets:list[str], all_predictions:list[str]) -> tuple[float, float]:

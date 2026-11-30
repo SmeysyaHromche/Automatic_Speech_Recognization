@@ -1,3 +1,4 @@
+# author: Myron Kukhta (xkukht01)
 from .data_config import DataConfig
 from .decoder_config import DecoderConfig
 from .encoder_config import EncoderConfig
