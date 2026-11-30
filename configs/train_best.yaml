@@ -61,5 +61,5 @@ logging_config:
   logging_each_n_step: 50
   random_gen_output: 3  
   path_to_log_file: ".logs/log_train_best_deep_gelu.txt"
-  path_to_best_model: ".models/exp1/best_model_best_deep_gelu.pt"
-  path_to_last_model: ".models/exp1/last_model_best_deep_gelu.pt"
+  path_to_best_model: "models/best_xxx.pt"
+  path_to_last_model: ".models/exp1/last_best_xxx.pt"
