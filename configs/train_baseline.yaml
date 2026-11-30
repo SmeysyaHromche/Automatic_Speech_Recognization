@@ -62,4 +62,4 @@ logging_config:
   random_gen_output: 3
   path_to_log_file: ".logs/log_train_baseline.txt"
   path_to_best_model: "models/baseline_xxx.pt"
-  path_to_last_model: "models/exp1/last_baseline_xxx.pt"
+  path_to_last_model: "models/last_baseline_xxx.pt"

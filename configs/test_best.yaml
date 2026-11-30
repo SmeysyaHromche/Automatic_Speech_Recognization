@@ -1,7 +1,7 @@
 batch_size: 16
 device: "cuda:0"
 
-path_to_weights: "models/best_model.pt"
+path_to_weights: "models/best.pt"
 encoder:
   normalization: "batch"
   activation_fn: "gelu"
