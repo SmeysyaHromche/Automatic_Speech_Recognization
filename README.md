@@ -53,6 +53,26 @@ deactivate
 
 A CUDA-compatible NVIDIA GPU is recommended for model training to reduce training time.
 
+## Pre-trained Models
+
+The project provides two trained model checkpoints publicly available on Hugging Face Hub:
+
+- **Baseline model** — the original CNN + BiLSTM architecture.
+- **Improved model** — the best-performing model obtained during the experiments, using GELU activation and a deeper residual encoder.
+
+After installing the project dependencies, both model checkpoints can be downloaded directly from the command line. Run the following command from the project root directory:
+
+```bash
+mkdir -p models
+hf download MyronK/SFC-ASR --local-dir models
+```
+
+All model files will be automatically downloaded to the `models/` directory. No authentication is required.
+
+Each model has a corresponding example YAML configuration file (`configs/`) that specifies its architecture, training parameters, and other relevant settings.
+
+The downloaded model weights can be used with the `src.test_model` module to reproduce and verify the reported evaluation results without retraining the models from scratch.
+
 ## Training and Evaluation
 
 After setting up the virtual environment and installing all required dependencies, the model can be trained or evaluated using the following commands from the project root directory.
@@ -74,28 +94,6 @@ python3 -m src.test_model -c configs/test_baseline.yaml
 ```
 
 The `-c` argument specifies the path to a YAML configuration file. To select different configurations and model parameters, you can choose from the pre-built configuration file examples in the `configs/` directory.
-
-## Pre-trained Models
-
-## Pre-trained Models
-
-The project provides two trained model checkpoints publicly available on Hugging Face Hub:
-
-- **Baseline model** — the original CNN + BiLSTM architecture.
-- **Improved model** — the best-performing model obtained during the experiments, using GELU activation and a deeper residual encoder.
-
-After installing the project dependencies, both model checkpoints can be downloaded directly from the command line. Run the following command from the project root directory:
-
-```bash
-mkdir -p models
-hf download USERNAME/SFC-ASR --local-dir models
-```
-
-All model files will be automatically downloaded to the `models/` directory. No authentication is required.
-
-Each model has a corresponding example YAML configuration file (`configs/`) that specifies its architecture, training parameters, and other relevant settings.
-
-The downloaded model weights can be used with the `src.test_model` module to reproduce and verify the reported evaluation results without retraining the models from scratch.
 
 ## Configuration Files
 
