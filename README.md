@@ -77,14 +77,25 @@ The `-c` argument specifies the path to a YAML configuration file. To select dif
 
 ## Pre-trained Models
 
-The project provides two trained model checkpoints, available in the `models/` directory:
+## Pre-trained Models
+
+The project provides two trained model checkpoints publicly available on Hugging Face Hub:
 
 - **Baseline model** — the original CNN + BiLSTM architecture.
 - **Improved model** — the best-performing model obtained during the experiments, using GELU activation and a deeper residual encoder.
 
-Each model has a corresponding example YAML configuration file that specifies its architecture, training parameters, and other relevant settings.
+After installing the project dependencies, both model checkpoints can be downloaded directly from the command line. Run the following command from the project root directory:
 
-The provided model weights can be used directly with the `src.test_model` module to reproduce and verify the reported evaluation results without retraining the models from scratch.
+```bash
+mkdir -p models
+hf download USERNAME/SFC-ASR --local-dir models
+```
+
+All model files will be automatically downloaded to the `models/` directory. No authentication is required.
+
+Each model has a corresponding example YAML configuration file (`configs/`) that specifies its architecture, training parameters, and other relevant settings.
+
+The downloaded model weights can be used with the `src.test_model` module to reproduce and verify the reported evaluation results without retraining the models from scratch.
 
 ## Configuration Files
 
